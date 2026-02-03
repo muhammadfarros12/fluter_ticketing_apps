@@ -16,6 +16,7 @@ dependencies:
   
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.2.3
+  flutter_svg_provider: ^1.0.7
   google_fonts: ^8.0.0
 
 dev_dependencies:
@@ -35,10 +36,10 @@ flutter:
     - assets/icons/settings/
     - assets/images/
   
-  flutter_gen:
-    output: lib/core/assets/
-    integrations:
-      flutter_svg: true
+flutter_gen:
+  output: lib/core/assets/
+  integrations:
+    flutter_svg: true
  
   
   
