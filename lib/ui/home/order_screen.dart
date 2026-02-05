@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ticketing_apps/core/assets/assets.gen.dart';
 import 'package:ticketing_apps/core/components/button.dart';
 import 'package:ticketing_apps/core/components/spaces.dart';
 import 'package:ticketing_apps/core/constants/colors.dart';
+import 'package:ticketing_apps/core/extensions/build_context_ext.dart';
 import 'package:ticketing_apps/core/extensions/idr_currency.dart';
 import 'package:ticketing_apps/ui/home/model/product_model.dart';
+import 'package:ticketing_apps/ui/home/order_detail_screen.dart';
 
 class OrderScreen extends StatelessWidget {
   const OrderScreen({super.key});
@@ -78,6 +79,7 @@ class OrderScreen extends StatelessWidget {
         separatorBuilder: (context, index) => SpaceHeight(20),
         itemCount: dummyProducts.length,
       ),
+
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Container(
@@ -105,7 +107,13 @@ class OrderScreen extends StatelessWidget {
               Expanded(
                 flex: 1,
                 child: Button.filled(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.push(
+                      OrderDetailScreen(
+                        products: [dummyProducts[0], dummyProducts[2]],
+                      ),
+                    );
+                  },
                   label: 'Process',
                   borderRadius: 20,
                 ),
