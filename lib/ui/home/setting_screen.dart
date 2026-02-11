@@ -110,6 +110,7 @@ class SettingScreen extends StatelessWidget {
                   Text(
                     'sinkronisasi data',
                     style: TextStyle(color: AppColors.grey, fontSize: 12),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
