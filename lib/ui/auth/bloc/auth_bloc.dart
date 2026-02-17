@@ -11,21 +11,31 @@ part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRemoteDatasource authRemoteDatasource;
-  AuthBloc(
-    this.authRemoteDatasource,
-  ) : super(_Initial()) {
-
-    on<_Login>((event, emit)  async {
+  AuthBloc(this.authRemoteDatasource) : super(_Initial()) {
+    on<_Login>((event, emit) async {
       emit(_Loading());
-      final dataRequest = LoginRequestModel(email: event.email, password: event.password);
+      final dataRequest = LoginRequestModel(
+        email: event.email,
+        password: event.password,
+      );
 
       final response = await authRemoteDatasource.login(dataRequest);
 
       response.fold(
         (error) => emit(_Error(error)),
-        (data) => emit(_Success(data))
+        (data) => emit(_Success(data)),
+      );
+    });
+
+    on<_Logout>((event, emit) async {
+      emit(_Loading());
+
+      final response = await authRemoteDatasource.logout();
+
+      response.fold(
+        (error) => emit(_Error(error)),
+        (data) => emit(_SuccessLogout()),
       );
     });
   }
-
 }

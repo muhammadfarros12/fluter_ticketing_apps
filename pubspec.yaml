@@ -28,6 +28,8 @@ dependencies:
   http: ^1.6.0
   dartz: ^0.10.1
   shared_preferences: ^2.5.4
+  connectivity_plus: ^7.0.0
+  sqflite: ^2.4.2
 
 dev_dependencies:
   flutter_test:
