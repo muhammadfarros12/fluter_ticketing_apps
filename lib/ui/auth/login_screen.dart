@@ -7,6 +7,7 @@ import 'package:ticketing_apps/core/components/custom_text_field.dart';
 import 'package:ticketing_apps/core/components/spaces.dart';
 import 'package:ticketing_apps/core/constants/colors.dart';
 import 'package:ticketing_apps/core/extensions/build_context_ext.dart';
+import 'package:ticketing_apps/data/local_datasources/auth_local_datasource.dart';
 import 'package:ticketing_apps/ui/auth/bloc/auth_bloc.dart';
 import 'package:ticketing_apps/ui/home/main_screen.dart';
 
@@ -62,7 +63,8 @@ class LoginScreen extends StatelessWidget {
                           listener: (context, state) {
                             state.maybeMap(
                               orElse: () {},
-                              success: (data) {
+                              success: (data) async {
+                                await AuthLocalDatasource().saveAuthData(data.loginresponseModel);
                                 context.pushReplacement(MainScreen());
                               },
                               error: (message) {
@@ -102,6 +104,7 @@ class LoginScreen extends StatelessWidget {
                             },
                           ),
                         ),
+                        
                         SpaceHeight(120),
                         Center(child: Assets.images.logo.image(height: 80)),
                       ],

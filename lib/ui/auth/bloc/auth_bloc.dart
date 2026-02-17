@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:ticketing_apps/data/datasources/auth_remote_datasource.dart';
+import 'package:ticketing_apps/data/remote_datasources/auth_remote_datasource.dart';
 import 'package:ticketing_apps/models/requests/login_request_model.dart';
 import 'package:ticketing_apps/models/responses/login_response_model.dart';
 
